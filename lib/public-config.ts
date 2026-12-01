@@ -20,7 +20,7 @@ export const COPYRIGHT_LINE = `© 2026 ${TRADE_NAME} · ${BRAND_NAME_EN} · furu
 const DEFAULT_BRAND = BRAND_NAME;
 const DEFAULT_SUPPORT_EMAIL = "fangyifeng117@gmail.com";
 const DEFAULT_BASE = "https://furuiqifu.com";
-export const DEFAULT_ANNOUNCEMENT = "Payment is off.";
+export const DEFAULT_ANNOUNCEMENT = "2026 Year of the Horse | Free worldwide shipping on the USD 188 bracelet";
 
 function supportEmailFromEnv(value: string | undefined): string {
   const trimmed = value?.trim() ?? "";

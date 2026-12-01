@@ -24,6 +24,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
             </Link>
           ))}
           <Link href={hrefFor(locale, "/temples")}>{text.footer.places}</Link>
+          <Link href={hrefFor(locale, "/temples")}>{text.directory.title}</Link>
           <Link href={hrefFor(locale, "/blessing")}>{text.footer.blessing}</Link>
           <Link href={hrefFor(locale, "/cart")}>{text.nav.cart}</Link>
           <Link href={hrefFor(locale, "/shipping")}>{text.footer.shipping}</Link>

@@ -1,15 +1,14 @@
-import { PlacesIndex } from "@/components/PlacesIndex";
+import { TempleDirectory } from "@/components/TempleDirectory";
 import { copy } from "@/lib/i18n/messages";
 import { asLocale } from "@/lib/locale";
-import { getPlace } from "@/lib/places";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const text = copy(asLocale(locale));
   return pageMetadata({
-    title: text.places.title,
-    description: text.places.lede,
+    title: text.directory.title,
+    description: text.directory.lede,
     path: "/temples",
     locale,
   });
@@ -20,10 +19,9 @@ export default async function TemplesPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ place?: string }>;
+  searchParams: Promise<{ province?: string; q?: string }>;
 }) {
   const { locale } = await params;
   const query = await searchParams;
-  const selected = getPlace(query.place ?? "")?.slug;
-  return <PlacesIndex locale={asLocale(locale)} selected={selected} />;
+  return <TempleDirectory locale={asLocale(locale)} province={query.province ?? ""} q={query.q ?? ""} />;
 }
