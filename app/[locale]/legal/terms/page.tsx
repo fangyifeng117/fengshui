@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: active === "zh" ? "条款" : "Terms",
     description:
       active === "zh"
-        ? "商家条款草稿。支付仍关闭。销售地区是全球。"
-        : "Merchant terms draft. Payment is off. Sales are worldwide.",
+        ? "支付仍关闭。销售地区是全球。"
+        : "Payment is off. Sales are worldwide.",
     path: "/legal/terms",
     locale,
   });
@@ -24,15 +24,14 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   if (locale === "zh") {
     return (
       <article className="page prose-page">
-        <p className="kicker">商家草稿</p>
         <h1>条款</h1>
-        <p>这是商家草稿，不是律师审定的合同。销售地区是全球，不限于美国。没有公布电话。</p>
+        <p>支付仍关闭。销售地区是全球，不限于美国。没有公布电话。</p>
         <MerchantIdentity locale="zh" />
         <p>
           支付仍关闭，所以本站今天不接受订单。八宝琉璃手串标价 USD 188，库存 10。羊年红绳（金红缠绕）标价 USD 30，数量和配送尚未确认。这些列表今天都不是出售要约。
         </p>
         <p>
-          供灯代请只是拟定展示，现在不能购买。顾客会在杭州的天下第一财神庙和灵隐寺中选择一处。我们代为申请并记录到访。我们不是寺庙，也不主持宗教仪式。预约和支付未开放。本页不收集姓名、邮箱或祈愿。退款文字仍是草稿，尚未确认。法定权利仍然保留。支付关闭，所以本页不能发起购买或退款。
+          供灯代请只是拟定展示，现在不能购买。顾客会在杭州的天下第一财神庙和灵隐寺中选择一处。我们代为申请并记录到访。我们不是寺庙，也不主持宗教仪式。预约和支付未开放。本页不收集姓名、邮箱或祈愿。退款需要人工确认。法定权利仍然保留。支付关闭，所以本页不能发起购买或退款。
         </p>
         <p>
           八宝琉璃手串从杭州发出，全球包邮并提供追踪。接受订单后计划 1–3 个工作日发出。发货后主要地区预计 7–15
@@ -45,11 +44,9 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   }
   return (
     <article className="page prose-page">
-      <p className="kicker">Merchant draft</p>
       <h1>Terms</h1>
       <p>
-        This is a merchant draft, not a contract a lawyer has signed. The sales region is worldwide, not limited to the
-        United States. No phone number is published.
+        Payment is off. The sales region is worldwide, not limited to the United States. No phone number is published.
       </p>
       <MerchantIdentity locale="en" />
       <p>
@@ -61,7 +58,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         A lamp request is a proposed display and cannot be purchased now. The customer would choose one Hangzhou venue,
         either 天下第一财神庙 or 灵隐寺. We would request the offering and record the visit. We are not a temple, and we
         do not perform a religious ceremony. Booking and payment are not open. This page does not collect a name, an
-        email, or a wish. Refund wording is a draft and is not confirmed. Statutory rights stay in place. Payment is
+        email, or a wish. A refund needs a person to confirm it. Statutory rights stay in place. Payment is
         off, so this page cannot start a purchase or a refund.
       </p>
       <p>

@@ -136,7 +136,7 @@ export const contentPages: ContentPage[] = [
     slug: "shipping-returns",
     title: "Shipping and returns",
     description: "Free tracked shipping for the Babao Liuli Bracelet from Hangzhou. Payment is off.",
-    kicker: "Merchant draft",
+    kicker: "Payment is off",
     paragraphs: [
       "This note covers the Babao Liuli Bracelet only. It ships from Hangzhou, China. Tracked shipping worldwide is free. Other listings are samples and are not shipped. Payment is off, so this page does not start an order.",
     ],

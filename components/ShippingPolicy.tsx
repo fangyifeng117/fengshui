@@ -8,9 +8,8 @@ export function ShippingPolicy({ locale }: { locale: Locale }) {
   if (locale === "zh") {
     return (
       <article className="page prose-page">
-        <p className="kicker">商家草稿</p>
         <h1>配送与退货</h1>
-        <p>这是商家草稿，不是律师审定稿。支付仍关闭，所以这个页面不能下单，也不能发起退货。</p>
+        <p>支付仍关闭。订单和退货由人工确认，所以这个页面不能下单，也不能发起退货。</p>
         <MerchantIdentity locale="zh" />
         <h2>八宝琉璃手串</h2>
         <p>
@@ -28,9 +27,8 @@ export function ShippingPolicy({ locale }: { locale: Locale }) {
   }
   return (
     <article className="page prose-page">
-      <p className="kicker">Merchant draft</p>
       <h1>Shipping and returns</h1>
-      <p>This is a merchant draft, not a lawyer&apos;s sign-off. Payment is off, so this page does not start an order or a return.</p>
+      <p>Payment is off. An order or a return is confirmed by a person, so this page does not start an order or a return.</p>
       <MerchantIdentity locale="en" />
       <h2>Babao Liuli Bracelet</h2>
       <p>

@@ -118,6 +118,8 @@ describe("page structure", () => {
     expect(heroHtml).not.toContain("501");
     expect(heroHtml).not.toContain("<form");
     expect(heroHtml).not.toContain("Add to cart");
+    expect(html).not.toMatch(/<title[\s>]/);
+    expect(heroHtml).toContain('aria-label="Lingyin Temple (灵隐寺)"');
     const lamps = html.slice(html.indexOf('data-section="lamps"'), html.indexOf('data-section="trust"'));
     expect(lamps).toContain("Errand fee options");
     expect(lamps).toContain("Proposed: 1-day lamp, USD 29");
@@ -153,6 +155,8 @@ describe("page structure", () => {
     expect(zhHero).not.toContain("选购手串");
     expect(zhHero).not.toContain("babao-liuli.jpg");
     expect(zhHero).not.toContain("护佑一生");
+    expect(chinese).not.toMatch(/<title[\s>]/);
+    expect(zhHero).toContain('aria-label="广济寺"');
     const zhLamps = chinese.slice(chinese.indexOf('data-section="lamps"'), chinese.indexOf('data-section="trust"'));
     expect(zhLamps).toContain("拟定：一天灯，USD 29");
     expect(zhLamps).toContain("拟定：七天灯，USD 49");
@@ -187,6 +191,11 @@ describe("page structure", () => {
     const privacy = renderToStaticMarkup(await PrivacyPage({ params: Promise.resolve({ locale: "en" }) }));
     expect(privacy).toContain("杭州蜂鸟社信息科技有限公司");
     expect(privacy).toContain("Privacy questions use the customer-service email above.");
+    expect(privacy).toContain("Payment is off.");
+    expect(privacy).not.toContain("Merchant draft");
+    expect(privacy).not.toMatch(/draft/i);
+    expect(terms).not.toContain("Merchant draft");
+    expect(terms).not.toMatch(/draft/i);
     expect(privacy).not.toContain("TODO");
   });
 

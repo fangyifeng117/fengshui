@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: active === "zh" ? "隐私" : "Privacy",
     description:
       active === "zh"
-        ? "商家隐私草稿。支付仍关闭。客户服务与隐私使用同一邮箱。"
-        : "Merchant privacy draft. Payment is off. Customer service and privacy use the same email.",
+        ? "支付仍关闭。客户服务与隐私使用同一邮箱。"
+        : "Payment is off. Customer service and privacy use the same email.",
     path: "/legal/privacy",
     locale,
   });
@@ -23,9 +23,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   if (locale === "zh") {
     return (
       <article className="page prose-page">
-        <p className="kicker">商家草稿</p>
         <h1>隐私</h1>
-        <p>这是商家草稿，不是律师审定稿。销售地区是全球，不限于美国。</p>
+        <p>支付仍关闭。销售地区是全球，不限于美国。</p>
         <MerchantIdentity locale="zh" />
         <p>支付仍关闭。本站不开放账户，不收款，不收集银行卡号。请不要提交宗教祈愿文字、身份证件或支付卡信息。</p>
         <p>
@@ -41,9 +40,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   }
   return (
     <article className="page prose-page">
-      <p className="kicker">Merchant draft</p>
       <h1>Privacy</h1>
-      <p>This is a merchant draft, not a lawyer&apos;s sign-off. The sales region is worldwide, not limited to the United States.</p>
+      <p>Payment is off. The sales region is worldwide, not limited to the United States.</p>
       <MerchantIdentity locale="en" />
       <p>
         Payment is off. This site does not open accounts, does not take a charge, and does not collect card numbers. Do

@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import AboutPage from "@/app/[locale]/about/page";
+import DisclaimerPage from "@/app/[locale]/legal/disclaimer/page";
 import PrivacyPage from "@/app/[locale]/legal/privacy/page";
 import TermsPage from "@/app/[locale]/legal/terms/page";
 import ShippingPage from "@/app/[locale]/shipping/page";
@@ -42,6 +43,15 @@ describe("merchant legal drafts", () => {
     expect(shipping).toContain("包邮");
     expect(shipping).toContain("收件人承担");
     expect(shipping).not.toContain("任何情形都不退");
+    const disclaimer = renderToStaticMarkup(await DisclaimerPage({ params: Promise.resolve({ locale: "zh" }) }));
+    const englishDisclaimer = renderToStaticMarkup(await DisclaimerPage({ params: Promise.resolve({ locale: "en" }) }));
+    expect(disclaimer).toContain(merchantIdentity.legalName);
+    expect(englishDisclaimer).toContain(merchantIdentity.legalName);
+    for (const html of [privacy, terms, shipping, disclaimer, englishDisclaimer]) {
+      expect(html).not.toContain("商家草稿");
+      expect(html).not.toContain("草稿");
+      expect(html).not.toContain("Merchant draft");
+    }
     expect(robots().rules).toMatchObject({ disallow: "/" });
   });
 

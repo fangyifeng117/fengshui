@@ -150,7 +150,7 @@ export function TempleMap({ locale, showButton = false }: { locale: Locale; show
         })}
         {plottedTemples().map((temple) => {
           const [x, y] = project(temple.lng ?? 0, temple.lat ?? 0);
-          return <circle key={temple.id} cx={x} cy={y} r="3.2" fill="#c6a15b"><title>{temple.name}</title></circle>;
+          return <circle key={temple.id} cx={x} cy={y} r="3.2" fill="#c6a15b" aria-label={temple.name} />;
         })}
         {HOMEPAGE_PLACES.map((place) => {
           const [x, y] = project(place.lng, place.lat);
@@ -158,8 +158,7 @@ export function TempleMap({ locale, showButton = false }: { locale: Locale; show
           const label = place.nameZh;
           const caption = locale === "zh" ? place.nameZh : `${place.nameEn} (${place.nameZh})`;
           return (
-            <g key={place.id}>
-              <title>{caption}</title>
+            <g key={place.id} aria-label={caption}>
               <circle cx={x} cy={y} r="10" fill="none" stroke="#9e2a2a" strokeWidth="1.4" />
               <circle cx={x} cy={y} r="4.5" fill="#9e2a2a" />
               <text

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({
     title: active === "zh" ? "免责声明" : "Disclaimer",
     description:
-      active === "zh" ? "固定英文免责声明，并附中文译文。这不是律师审定稿。" : "The fixed English disclaimer, with the seller named. Not a lawyer's sign-off.",
+      active === "zh" ? "固定英文免责声明，并附中文译文。" : "The fixed English disclaimer, with the seller named.",
     path: "/legal/disclaimer",
     locale,
   });
@@ -20,12 +20,11 @@ export default async function DisclaimerPage({ params }: { params: Promise<{ loc
   const locale = asLocale((await params).locale);
   return (
     <article className="page prose-page">
-      <p className="kicker">{locale === "zh" ? "商家草稿" : "Merchant draft"}</p>
       <h1>{locale === "zh" ? "免责声明" : "Disclaimer"}</h1>
       <p>
         {locale === "zh"
-          ? "下面的英文段落按原文保留。这不是律师审定稿。经营者见本页。"
-          : "The English paragraph below stays in its required wording. A lawyer has not signed this page. The seller is named here."}
+          ? "下面的英文段落按原文保留。经营者见本页。支付仍关闭。"
+          : "The English paragraph below stays in its required wording. The seller is named here. Payment is off."}
       </p>
       <MerchantIdentity locale={locale} />
       <ExactDisclaimer translation={locale === "zh" ? ZH_EXACT_DISCLAIMER : undefined} />
